@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Move for Your Mind | Exercise & Mental Health</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-dark: #1a3a2a;
+    --green-mid: #2d6a4f;
+    --green-accent: #52b788;
+    --green-light: #b7e4c7;
+    --green-pale: #f0faf4;
+    --cream: #fdf8f0;
+    --warm-text: #1c1c1a;
+    --muted: #5a5a52;
+    --border: rgba(45,106,79,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--warm-text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 4rem;
+    background: rgba(253,248,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--green-mid);
+    letter-spacing: -0.01em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green-mid); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -100px;
+    top: -100px;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, var(--green-light) 0%, transparent 70%);
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--green-accent);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    color: var(--green-dark);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--green-accent);
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--green-mid);
+    color: white;
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .hero-cta:hover { background: var(--green-dark); transform: translateY(-2px); }
+  .hero-cta svg { width: 16px; height: 16px; }
+
+  .hero-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    z-index: 1;
+  }
+
+  /* STAT CARDS */
+  .stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.4rem 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    box-shadow: 0 4px 24px rgba(45,106,79,0.07);
+    animation: slideIn 0.6s ease both;
+  }
+  .stat-card:nth-child(2) { margin-left: 2rem; animation-delay: 0.1s; }
+  .stat-card:nth-child(3) { margin-left: 0.5rem; animation-delay: 0.2s; }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .stat-icon {
+    width: 52px; height: 52px;
+    background: var(--green-pale);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .stat-icon svg { width: 26px; height: 26px; stroke: var(--green-mid); fill: none; stroke-width: 1.8; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--green-dark);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 3px; font-weight: 400; }
+
+  /* CLAIM BANNER */
+  .claim-banner {
+    background: var(--green-dark);
+    color: white;
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+  .claim-banner p {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2.1rem);
+    line-height: 1.5;
+    max-width: 780px;
+    margin: 0 auto;
+    font-weight: 400;
+  }
+  .claim-banner strong {
+    color: var(--green-accent);
+    font-weight: 700;
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+  .section-tag {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green-accent);
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    color: var(--green-dark);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+  }
+  .section-intro {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 560px;
+    font-weight: 300;
+    margin-bottom: 3rem;
+  }
+
+  /* EVIDENCE GRID */
+  .evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .evidence-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .evidence-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(45,106,79,0.1);
+  }
+  .evidence-card .source {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--green-accent);
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+  .evidence-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--green-dark);
+    margin-bottom: 0.6rem;
+    line-height: 1.3;
+  }
+  .evidence-card p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ACCESS SECTION */
+  .access-section {
+    background: var(--green-pale);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .access-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .access-ways { list-style: none; display: flex; flex-direction: column; gap: 1.25rem; }
+  .access-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .access-dot {
+    width: 8px; height: 8px;
+    background: var(--green-accent);
+    border-radius: 50%;
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+  .access-item h4 {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--green-dark);
+    margin-bottom: 0.2rem;
+  }
+  .access-item p { font-size: 0.87rem; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+  /* ROSEVILLE SPOTLIGHT */
+  .spotlight-card {
+    background: var(--green-mid);
+    color: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .spotlight-card::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .spotlight-card .label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green-light);
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+  .spotlight-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+  .spotlight-card p {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.8);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+  .free-badge {
+    display: inline-block;
+    background: var(--green-accent);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    border-radius: 50px;
+  }
+
+  /* REBUTTAL SECTION */
+  .rebuttal-section { background: white; }
+  .rebuttal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    max-width: 900px;
+  }
+  .rebuttal-card {
+    border-radius: 16px;
+    padding: 1.75rem;
+  }
+  .rebuttal-card.objection {
+    background: #fff5f5;
+    border: 1px solid #f8c8c8;
+  }
+  .rebuttal-card.response {
+    background: var(--green-pale);
+    border: 1px solid var(--border);
+  }
+  .rebuttal-card .rb-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+  .rebuttal-card.objection .rb-label { color: #c0392b; }
+  .rebuttal-card.response .rb-label { color: var(--green-accent); }
+  .rebuttal-card p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: var(--muted);
+    font-weight: 300;
+  }
+  .rebuttal-pair { display: contents; }
+
+  /* CTA FOOTER */
+  .cta-footer {
+    background: var(--green-dark);
+    color: white;
+    text-align: center;
+    padding: 6rem 4rem;
+  }
+  .cta-footer h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+  }
+  .cta-footer p {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.75;
+    font-weight: 300;
+  }
+  .cta-footer .btn-white {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: white;
+    color: var(--green-dark);
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .cta-footer .btn-white:hover { transform: translateY(-2px); opacity: 0.92; }
+
+  /* SOURCES */
+  .sources {
+    background: var(--cream);
+    padding: 3rem 4rem;
+    border-top: 1px solid var(--border);
+  }
+  .sources h4 {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .sources ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .sources li {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  /* HERO FADE IN */
+  .hero-text > * {
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-text > *:nth-child(1) { animation-delay: 0s; }
+  .hero-text > *:nth-child(2) { animation-delay: 0.1s; }
+  .hero-text > *:nth-child(3) { animation-delay: 0.2s; }
+  .hero-text > *:nth-child(4) { animation-delay: 0.3s; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 800px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; gap: 2rem; }
+    section { padding: 4rem 1.5rem; }
+    .access-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .rebuttal-grid { grid-template-columns: 1fr; }
+    .cta-footer { padding: 4rem 1.5rem; }
+    .sources { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Move for Your Mind</span>
+  <ul class="nav-links">
+    <li><a href="#evidence">The Evidence</a></li>
+    <li><a href="#access">Get Moving</a></li>
+    <li><a href="#action">Take Action</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <span class="hero-tag">A Public Health Initiative</span>
+    <h1>Exercise is <em>medicine</em> for your mind.</h1>
+    <p class="hero-sub">
+      Mental health struggles like anxiety, depression, and stress affect millions of students and young adults. But one of the most effective treatments is already available — for free — in your community.
+    </p>
+    <a href="#evidence" class="hero-cta">
+      See the evidence
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </a>
+  </div>
+
+  <div class="hero-visual">
+    <div class="stat-card">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 20c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8z"/><path d="M12 8v4l3 3"/></svg>
+      </div>
+      <div>
+        <div class="stat-num">25%</div>
+        <div class="stat-label">Decrease in depression with just 2.5 miles/week of walking</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div>
+        <div class="stat-num">1 in 9</div>
+        <div class="stat-label">Depression cases could be prevented with regular physical activity</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <div>
+        <div class="stat-num">$0</div>
+        <div class="stat-label">Cost to access free community fitness resources in Roseville, CA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLAIM BANNER -->
+<div class="claim-banner">
+  <p>Communities and local governments should <strong>promote exercise as a formal strategy</strong> for supporting mental health — making it accessible to every resident, at every income level.</p>
+</div>
+
+<!-- EVIDENCE SECTION -->
+<section id="evidence">
+  <span class="section-tag">The Science</span>
+  <h2 class="section-title">Proven. Peer-reviewed. Powerful.</h2>
+  <p class="section-intro">Multiple independent research teams — and the world's leading health authorities — have reached the same conclusion: exercise works.</p>
+
+  <div class="evidence-grid">
+    <div class="evidence-card">
+      <span class="source">Craft & Perna, 2003</span>
+      <h3>Exercise reduces clinical depression symptoms</h3>
+      <p>Individuals who incorporated exercise into their routines experienced measurable reductions in depression symptoms, improving their overall mental health and well-being.</p>
+    </div>
+
+    <div class="evidence-card">
+      <span class="source">Rebar et al., 2015</span>
+      <h3>Effective for anxiety and depression at all fitness levels</h3>
+      <p>A meta-analysis of 49 studies found exercise effective at reducing anxiety and depression across all ages — and even low levels of physical activity produced positive mental health outcomes.</p>
+    </div>
+
+    <div class="evidence-card">
+      <span class="source">Pearce et al., JAMA Psychiatry 2022</span>
+      <h3>Regular activity prevents depression before it starts</h3>
+      <p>People who engaged in regular physical activity showed a significantly lower risk of developing depression. Walking just 2.5 miles per week — a minimal threshold — cut depression rates by 25%.</p>
+    </div>
+
+    <div class="evidence-card">
+      <span class="source">Singh et al., BJSM 2023</span>
+      <h3>Reduces anxiety, depression, and psychological distress</h3>
+      <p>An overview of systematic reviews confirmed that structured exercise interventions effectively reduce depression, anxiety, and psychological distress across diverse populations.</p>
+    </div>
+
+    <div class="evidence-card">
+      <span class="source">World Health Organization</span>
+      <h3>Globally endorsed as a mental health strategy</h3>
+      <p>The WHO has explicitly recommended physical activity as a cost-effective mental health intervention, urging member governments to increase population-level access to exercise programs.</p>
+    </div>
+
+    <div class="evidence-card">
+      <span class="source">Centers for Disease Control</span>
+      <h3>Improves mood and reduces stress</h3>
+      <p>The CDC recommends exercise as a primary method to improve mood, reduce stress, and lower long-term mental and physical health costs for individuals and communities alike.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESS SECTION -->
+<section id="access" class="access-section">
+  <div class="access-layout">
+    <div>
+      <span class="section-tag">Affordability & Access</span>
+      <h2 class="section-title">You don't need a gym membership.</h2>
+      <p class="section-intro">Exercise is one of the most accessible mental health tools available — no prescription required, no co-pay, no waitlist.</p>
+
+      <ul class="access-ways">
+        <li class="access-item">
+          <div class="access-dot"></div>
+          <div>
+            <h4>Community parks & outdoor fitness courts</h4>
+            <p>Public green spaces and outdoor workout stations are free and open to everyone, including the Maidu Park Fitness Court in Roseville.</p>
+          </div>
+        </li>
+        <li class="access-item">
+          <div class="access-dot"></div>
+          <div>
+            <h4>Free walking & fitness groups</h4>
+            <p>Group physical activities are proven to increase motivation. Research shows people are more likely to exercise consistently when doing so with others.</p>
+          </div>
+        </li>
+        <li class="access-item">
+          <div class="access-dot"></div>
+          <div>
+            <h4>Low-cost recreation programs</h4>
+            <p>City parks and recreation departments offer fitness classes, sports leagues, and wellness events at little or no cost to residents.</p>
+          </div>
+        </li>
+        <li class="access-item">
+          <div class="access-dot"></div>
+          <div>
+            <h4>No equipment necessary</h4>
+            <p>Walking, running, and bodyweight exercise require nothing but a pair of shoes — making mental health support achievable at any income level.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="spotlight-card">
+      <span class="label">Local Spotlight — Roseville, CA</span>
+      <h3>Maidu Park Fitness Court</h3>
+      <p>
+        The City of Roseville Parks & Recreation Department offers free access to outdoor workout stations at Maidu Park. Residents can access guided workouts through a free mobile app — no membership, no cost, no barriers.
+      </p>
+      <p>
+        Programs like this are exactly the kind of community investment that the World Health Organization and CDC point to as models for making mental health support accessible and equitable.
+      </p>
+      <span class="free-badge">100% Free to Use</span>
+    </div>
+  </div>
+</section>
+
+<!-- REBUTTALS -->
+<section class="rebuttal-section">
+  <span class="section-tag">Addressing the Concerns</span>
+  <h2 class="section-title">Fair objections. Real answers.</h2>
+  <p class="section-intro">Exercise alone isn't a cure-all, and motivation is real. Here's how the research addresses these concerns.</p>
+
+  <div class="rebuttal-grid">
+    <div class="rebuttal-card objection">
+      <span class="rb-label">Objection</span>
+      <p>"Exercise isn't enough — people with serious mental health conditions need real treatment like therapy or medication."</p>
+    </div>
+    <div class="rebuttal-card response">
+      <span class="rb-label">Response</span>
+      <p>Exercise doesn't replace treatment — it strengthens it. Rebar et al. found that physical activity produced meaningful reductions in anxiety and depression symptoms even when combined with other treatments, making it a powerful complement to existing care.</p>
+    </div>
+
+    <div class="rebuttal-card objection">
+      <span class="rb-label">Objection</span>
+      <p>"People with depression and anxiety often don't have the motivation to exercise in the first place."</p>
+    </div>
+    <div class="rebuttal-card response">
+      <span class="rb-label">Response</span>
+      <p>Community-based programs solve this. Research shows individuals are significantly more likely to exercise when participating in group settings. Free walking groups, recreation classes, and fitness events create the social structure that makes motivation possible — and sustainable.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FOOTER -->
+<div id="action" class="cta-footer">
+  <h2>Move the policy forward.</h2>
+  <p>Community leaders, healthcare providers, and local governments have the power to make exercise-based mental health programs a standard — not an exception. The evidence is clear. The need is urgent.</p>
+  <a href="#evidence" class="btn-white">
+    Read the research
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+  </a>
+</div>
+
+<!-- SOURCES -->
+<div class="sources">
+  <h4>Works Cited</h4>
+  <ul>
+    <li>Craft, Lynette L., and Frank L. Perna. "The Benefits of Exercise for the Clinically Depressed." <em>Primary Care Companion to The Journal of Clinical Psychiatry</em>, vol. 5, no. 3, 2003, pp. 104–111.</li>
+    <li>Pearce, Matthew, et al. "Association Between Physical Activity and Risk of Depression." <em>JAMA Psychiatry</em>, vol. 79, no. 6, 2022, pp. 550–559.</li>
+    <li>Rebar, Amanda L., et al. "A Meta-Analysis of the Effect of Physical Exercise on Depression and Anxiety in Non-Clinical Populations." <em>Health Psychology Review</em>, vol. 9, no. 4, 2015, pp. 366–378.</li>
+    <li>Singh, Brendon, et al. "Effectiveness of Physical Activity Interventions for Improving Depression, Anxiety and Distress." <em>British Journal of Sports Medicine</em>, vol. 57, no. 18, 2023, pp. 1203–1209.</li>
+    <li>World Health Organization. <em>Mental Health: Strengthening Our Response.</em> WHO, 2022.</li>
+    <li>City of Roseville. "Fitness Court." City of Roseville Parks & Recreation, www.roseville.ca.us. Accessed 16 May 2026.</li>
+  </ul>
+</div>
+
+</body>
+</html>
